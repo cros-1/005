@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>لوحة التحكم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="hero-waves"><div class="w"></div><div class="w w2"></div><div class="w w3"></div></div>
+      <h1 class="brand3d">لوحة التحكم</h1>
+      <div class="top-actions">
+        <label class="switch"><input id="modeToggle" type="checkbox"><span class="knob"></span></label>
+        <a class="chip ghost" href="index.html">الواجهة</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="card">
+        <h3>تسجيل الدخول</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input id="email" class="chip ghost" placeholder="البريد" style="min-width:260px">
+          <input id="pass" class="chip ghost" placeholder="كلمة المرور" type="password" style="min-width:200px">
+          <button id="loginBtn" class="chip">دخول</button>
+          <button id="logoutBtn" class="chip ghost">خروج</button>
+        </div>
+        <div id="authState" class="meta"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h3>الثيمات والخط</h3>
+        <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));align-items:center">
+          <label>الثيم</label>
+          <select id="themeSelect" class="chip ghost"></select>
+          <button id="randomTheme" class="chip ghost">ثيم عشوائي</button>
+          <label>لون أساسي</label>
+          <input id="primaryColor" type="color" class="chip ghost" value="#2150ff">
+          <label>لون النص</label>
+          <input id="textColorPicker" type="color" class="chip ghost" value="#0f1531">
+          <label>لون الأزرار</label>
+          <input id="btnColorPicker" type="color" class="chip ghost" value="#2150ff">
+          <label>نمط الأزرار</label>
+          <select id="btnStyleSelect" class="chip ghost">
+            <option value="solid">صلب</option>
+            <option value="glass">زجاجي</option>
+            <option value="outline">حدود</option>
+            <option value="neon">نيون</option>
+          </select>
+          <label>الخط</label>
+          <select id="fontSelect" class="chip ghost">
+            <option value="'Tajawal',system-ui,Arial">Tajawal</option>
+            <option value="'Cairo',system-ui,Arial">Cairo</option>
+            <option value="'Almarai',system-ui,Arial">Almarai</option>
+          </select>
+          <button id="saveTheme" class="chip">حفظ</button>
+          <button id="resetTheme" class="chip ghost">افتراضي</button>
+        </div>
+        <div id="themeGallery" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h3>إضافة إعلان</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input id="adText" class="chip ghost" placeholder="نص الإعلان" style="min-width:320px">
+          <button id="addAd" class="chip">نشر الإعلان</button>
+        </div>
+        <div id="adsList" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h3>لوحات الشرف</h3>
+        <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+          <input id="honorTitle" class="chip ghost" placeholder="عنوان اللوحة">
+          <input id="honorCenter" class="chip ghost" placeholder="المركز/الموقع">
+          <input id="honorNames" class="chip ghost" placeholder="الأسماء (مفصولة بفاصلة)">
+          <select id="honorBadge" class="chip ghost">
+            <option value="crown">تاج</option>
+            <option value="shield">درع</option>
+            <option value="medal">ميدالية</option>
+            <option value="star">نجمة</option>
+            <option value="diamond">ماسة</option>
+            <option value="cup">كأس</option>
+            <option value="laurel">غار</option>
+            <option value="wings">أجنحة</option>
+            <option value="bolt">برق</option>
+          </select>
+          <select id="honorStyle" class="chip ghost">
+            <option value="classic">كلاسيكي</option>
+            <option value="panorama">بانورامي</option>
+            <option value="grid">شبكي</option>
+            <option value="glass">زجاجي</option>
+            <option value="neon">نيوني</option>
+          </select>
+          <label class="chip ghost" style="cursor:pointer">
+            رفع صورة/تصميم
+            <input id="honorImage" type="file" accept="image/*" style="display:none">
+          </label>
+          <button id="addHonor" class="chip">إضافة لوحة</button>
+        </div>
+        <div id="honorList" style="margin-top:10px"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h3>الروابط السريعة (اسحب لإعادة الترتيب)</h3>
+        <div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+          <input id="linkLabel" class="chip ghost" placeholder="عنوان الزر">
+          <input id="linkURL" class="chip ghost" placeholder="الرابط https://">
+          <input id="linkIcon" class="chip ghost" placeholder="أيقونة (إيموجي 🗓️ مثلاً)">
+          <button id="addLink" class="chip">إضافة رابط</button>
+        </div>
+        <div id="linksList" class="grid" style="grid-template-columns:1fr; margin-top:10px"></div>
+      </div>
+    </section>
+
+    <footer class="footer">منصة قطاع عمليات وسط الرياض</footer>
+  </div>
+</body>
+</html>
